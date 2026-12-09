@@ -185,7 +185,7 @@
         card.className = "card";
         card.innerHTML = `
           <div class="card-img-wrap">
-            <img src="${item.image}" alt="${item.title}" loading="lazy">
+          ${item.animHtml ? item.animHtml : `<img src="${item.image}" alt="${item.title}" loading="lazy">`}
             <span class="badge">${item.category}</span>
           </div>
           <div class="card-body">
