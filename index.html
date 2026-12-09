@@ -230,8 +230,9 @@ async function triggerDesignDownload(item) {
     .toLowerCase()
     .replace(/[^a-z0-9-_]/g, "-");
 
-  if (item.downloadCode) {
-    const blob = new Blob([item.downloadCode], { type: "text/html;charset=utf-8" });
+const htmlCode = item.downloadCode || item.animHtml;
+if (htmlCode) {
+   const blob = new Blob([htmlCode], { type: "text/html;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
