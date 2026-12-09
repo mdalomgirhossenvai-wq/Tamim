@@ -438,3 +438,14 @@ body {
     transform: rotate(360deg);
   }
 }
+.hero-wp-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.hero-wp-link:hover {
+  opacity: 0.85;
+}
