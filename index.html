@@ -213,6 +213,61 @@
       modalCode.textContent = "Design ID: " + item.id;
       previewModal.classList.add("active");
     }
+    const modalDownloadBtn = document.getElementById("modalDownloadBtn");
+let currentDownloadItem = null;
+
+const originalOpenModal = openModal;
+openModal = function(item) {
+  originalOpenModal(item);
+  currentDownloadItem = item;
+};
+
+async function triggerDesignDownload(item) {
+  if (!item) return;
+
+  const safeName = (item.id || "design")
+    .toString()
+    .toLowerCase()
+    .replace(/[^a-z0-9-_]/g, "-");
+
+  if (item.downloadCode) {
+    const blob = new Blob([item.downloadCode], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${safeName}.html`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    return;
+  }
+
+  const targetUrl = item.downloadUrl || item.image;
+  if (!targetUrl) return;
+
+  try {
+    const response = await fetch(targetUrl);
+    const blob = await response.blob();
+    const ext = blob.type.includes("png") ? "png" : blob.type.includes("webp") ? "webp" : "jpg";
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${safeName}.${ext}`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+  }
+}
+
+if (modalDownloadBtn) {
+  modalDownloadBtn.addEventListener("click", () => {
+    triggerDesignDownload(currentDownloadItem);
+  });
+}
 
     function closeModal() {
       previewModal.classList.remove("active");
