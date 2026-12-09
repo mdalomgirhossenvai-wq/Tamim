@@ -450,3 +450,18 @@ body {
 .hero-wp-link:hover {
   opacity: 0.85;
 }
+.download-btn {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: #ff5500;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.download-btn:hover {
+  opacity: 0.9;
+}
