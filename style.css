@@ -1,0 +1,390 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #f4f5f7;
+  color: #222;
+}
+
+/* নেভিগেশন ও সার্চ বার (Daraz স্টাইল) */
+.navbar {
+  background: #f85606;
+  padding: 14px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.nav-container {
+  max-width: 1150px;
+  margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+}
+
+.brand-badge {
+  background: #fff;
+  color: #f85606;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.brand h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.brand h1 span {
+  font-weight: 300;
+}
+
+.search-box {
+  display: flex;
+  flex: 1;
+  max-width: 520px;
+  min-width: 240px;
+  background: #fff;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+
+.search-box button {
+  background: #ffe1d2;
+  color: #f85606;
+  border: none;
+  padding: 0 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* হিরো ব্যানার */
+.hero-banner {
+  background: linear-gradient(135deg, #1f1c2c, #3b2d54);
+  color: #fff;
+  padding: 38px 16px;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 700px;
+  margin: auto;
+}
+
+.hero-content .tag {
+  display: inline-block;
+  background: rgba(248, 86, 6, 0.25);
+  color: #ff9c6e;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.hero-content h2 {
+  font-size: 26px;
+  margin-bottom: 8px;
+}
+
+.hero-content p {
+  font-size: 14px;
+  color: #dcdcdc;
+  margin-bottom: 18px;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #f85606;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* মেইন গ্যালারি সেকশন */
+.container {
+  max-width: 1150px;
+  margin: 24px auto;
+  padding: 0 14px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.section-header h3 {
+  font-size: 19px;
+  color: #333;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #f85606;
+  color: #fff;
+  border-color: #f85606;
+}
+
+/* কার্ড গ্রিড (মোবাইলে ২ কলাম, বড় স্ক্রিনে ৩-৪ কলাম) */
+.design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 14px;
+}
+
+@media (min-width: 768px) {
+  .design-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 18px;
+  }
+}
+
+.card {
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 155px;
+  background: #eaeaea;
+}
+
+.card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #fff;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.card-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-sub {
+  font-size: 11px;
+  color: #f85606;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.card-body h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+  color: #222;
+}
+
+.card-body p {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.4;
+  margin-bottom: 12px;
+  flex: 1;
+}
+
+.view-btn {
+  width: 100%;
+  background: #fff4ef;
+  color: #f85606;
+  border: 1px solid #f85606;
+  padding: 7px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card:hover .view-btn {
+  background: #f85606;
+  color: #fff;
+}
+
+.empty-msg {
+  text-align: center;
+  padding: 40px 10px;
+  color: #777;
+  font-size: 15px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* প্রিভিউ মডাল */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 200;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #fff;
+  max-width: 480px;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #fff;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modal-card img {
+  width: 100%;
+  max-height: 270px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.modal-info {
+  padding: 16px;
+}
+
+.modal-cat {
+  font-size: 12px;
+  color: #f85606;
+  font-weight: 600;
+}
+
+.modal-info h3 {
+  font-size: 20px;
+  margin: 4px 0 8px;
+}
+
+.modal-info p {
+  font-size: 14px;
+  color: #555;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #eee;
+  padding-top: 12px;
+}
+
+.modal-tag {
+  font-size: 13px;
+  font-weight: 600;
+  color: #444;
+}
+
+.order-btn {
+  background: #f85606;
+  color: #fff;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* ফুটার */
+.footer {
+  background: #222;
+  color: #ccc;
+  text-align: center;
+  padding: 18px 12px;
+  margin-top: 40px;
+  font-size: 13px;
+}

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tamim Design Studio | ডিজাইন গ্যালারি</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- টপ বার ও সার্চ বক্স -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand">
+        <span class="brand-badge">TD</span>
+        <h1>Tamim<span>Studio</span></h1>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ডিজাইন খুঁজুন (যেমন: Logo, Poster, Web)...">
+        <button type="button" id="searchBtn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- হিরো ব্যানার -->
+  <section class="hero-banner">
+    <div class="hero-content">
+      <span class="tag">আমার ক্রিয়েটিভ কালেকশন</span>
+      <h2>আমার তৈরি সেরা ডিজাইনগুলো দেখুন</h2>
+      <p>ওয়েব ডিজাইন, লোগো, ব্যানার ও সোশ্যাল মিডিয়া পোস্টার—সব এক জায়গায়।</p>
+      <a href="#gallerySection" class="hero-btn">সব ডিজাইন দেখুন</a>
+    </div>
+  </section>
+
+  <!-- ক্যাটাগরি ফিল্টার ও ডিজাইন গ্রিড -->
+  <main class="container" id="gallerySection">
+    <div class="section-header">
+      <h3>ডিজাইন কালেকশন (<span id="itemCount">0</span>)</h3>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-category="all">সবগুলো</button>
+        <button class="filter-btn" data-category="Web">Web Design</button>
+        <button class="filter-btn" data-category="Logo">Logo</button>
+        <button class="filter-btn" data-category="Poster">Poster</button>
+      </div>
+    </div>
+
+    <!-- এখানে কার্ডগুলো JS দিয়ে লোড হবে -->
+    <div class="design-grid" id="designGrid"></div>
+    <p class="empty-msg hidden" id="emptyMsg">এই নামে কোনো ডিজাইন পাওয়া যায়নি।</p>
+  </main>
+
+  <!-- ডিজাইন প্রিভিউ মডাল (পপ-আপ) -->
+  <div class="modal-overlay" id="previewModal">
+    <div class="modal-card">
+      <button type="button" class="close-btn" id="closeModalBtn">&times;</button>
+      <img id="modalImg" src="" alt="Design Preview">
+      <div class="modal-info">
+        <span class="modal-cat" id="modalCategory">Category</span>
+        <h3 id="modalTitle">Design Title</h3>
+        <p id="modalDesc">Design description goes here.</p>
+        <div class="modal-footer">
+          <span class="modal-tag" id="modalCode">Code: #001</span>
+          <a href="#contactFooter" class="order-btn" id="modalContactBtn">ডিজাইনটি নিতে চাই</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ফুটার / যোগাযোগ -->
+  <footer class="footer" id="contactFooter">
+    <p>© 2026 Tamim Design Studio | ডিজাইন অর্ডার বা যোগাযোগের জন্য মেসেজ দিন</p>
+  </footer>
+
+  <!-- JavaScript অংশ -->
+  <script>
+    // এখানে আপনার নিজের ডিজাইনগুলো যোগ বা বদল করতে পারবেন
+    const designs = [
+      {
+        id: "TD-01",
+        title: "Modern Login UI Design",
+        category: "Web",
+        tag: "HTML & CSS",
+        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=600&q=80",
+        description: "ডার্ক থিম ও গ্লাস ইফেক্ট দিয়ে তৈরি রেসপন্সিভ লগইন ও রেজিস্ট্রেশন পেজ ডিজাইন।"
+      },
+      {
+        id: "TD-02",
+        title: "Minimal Brand Logo Concept",
+        category: "Logo",
+        tag: "Brand Identity",
+        image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=600&q=80",
+        description: "যেকোনো বিজনেস বা ইউটিউব চ্যানেলের জন্য ক্লিন ও মডার্ন মিনিমাল লোগো ডিজাইন।"
+      },
+      {
+        id: "TD-03",
+        title: "E-Commerce Landing Page",
+        category: "Web",
+        tag: "Responsive Web",
+        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=600&q=80",
+        description: "মোবাইল ও কম্পিউটারের জন্য উপযোগী অনলাইন শপ ও প্রোডাক্ট শোকেস ওয়েবসাইট লেআউট।"
+      },
+      {
+        id: "TD-04",
+        title: "Social Media Promo Poster",
+        category: "Poster",
+        tag: "Marketing Banner",
+        image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=600&q=80",
+        description: "ফেসবুক ও ইনস্টাগ্রাম ক্যাম্পেইনের জন্য আকর্ষণীয় প্রমোশনাল ব্যানার ডিজাইন।"
+      },
+      {
+        id: "TD-05",
+        title: "Gaming Channel Logo",
+        category: "Logo",
+        tag: "Esports Style",
+        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80",
+        description: "গেমিং পেজ বা টিমের জন্য বোল্ড কালার ও কাস্টম টাইপোগ্রাফি লোগো।"
+      },
+      {
+        id: "TD-06",
+        title: "Event & Offer Flyer Design",
+        category: "Poster",
+        tag: "Print & Digital",
+        image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=600&q=80",
+        description: "যেকোনো ইভেন্ট, কোর্স বা স্পেশাল অফারের জন্য হাই-কোয়ালিটি পোস্টার ডিজাইন।"
+      }
+    ];
+
+    const designGrid = document.getElementById("designGrid");
+    const itemCount = document.getElementById("itemCount");
+    const emptyMsg = document.getElementById("emptyMsg");
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const searchInput = document.getElementById("searchInput");
+    const searchBtn = document.getElementById("searchBtn");
+
+    const previewModal = document.getElementById("previewModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalImg = document.getElementById("modalImg");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalCode = document.getElementById("modalCode");
+    const modalContactBtn = document.getElementById("modalContactBtn");
+
+    let currentCategory = "all";
+
+    function renderDesigns() {
+      const keyword = searchInput.value.trim().toLowerCase();
+
+      const filtered = designs.filter(item => {
+        const matchCategory = currentCategory === "all" || item.category === currentCategory;
+        const matchSearch =
+          item.title.toLowerCase().includes(keyword) ||
+          item.category.toLowerCase().includes(keyword) ||
+          item.description.toLowerCase().includes(keyword);
+        return matchCategory && matchSearch;
+      });
+
+      designGrid.innerHTML = "";
+      itemCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        emptyMsg.classList.remove("hidden");
+        return;
+      } else {
+        emptyMsg.classList.add("hidden");
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${item.image}" alt="${item.title}" loading="lazy">
+            <span class="badge">${item.category}</span>
+          </div>
+          <div class="card-body">
+            <span class="card-sub">${item.tag}</span>
+            <h4>${item.title}</h4>
+            <p>${item.description}</p>
+            <button type="button" class="view-btn">বড় করে দেখুন</button>
+          </div>
+        `;
+
+        card.addEventListener("click", () => openModal(item));
+        designGrid.appendChild(card);
+      });
+    }
+
+    function openModal(item) {
+      modalImg.src = item.image;
+      modalCategory.textContent = item.category + " • " + item.tag;
+      modalTitle.textContent = item.title;
+      modalDesc.textContent = item.description;
+      modalCode.textContent = "Design ID: " + item.id;
+      previewModal.classList.add("active");
+    }
+
+    function closeModal() {
+      previewModal.classList.remove("active");
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCategory = btn.getAttribute("data-category");
+        renderDesigns();
+      });
+    });
+
+    searchInput.addEventListener("input", renderDesigns);
+    searchBtn.addEventListener("click", renderDesigns);
+    closeModalBtn.addEventListener("click", closeModal);
+    modalContactBtn.addEventListener("click", closeModal);
+
+    previewModal.addEventListener("click", e => {
+      if (e.target === previewModal) {
+        closeModal();
+      }
+    });
+
+    renderDesigns();
+  </script>
+</body>
+</html>
