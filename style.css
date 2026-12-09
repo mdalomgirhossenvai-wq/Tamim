@@ -439,8 +439,9 @@ body {
   }
 }
 .hero-wp-link {
-  display: inline-block;
-  margin-top: 14px;
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
   color: #ffffff;
   font-weight: 600;
   text-decoration: underline;
